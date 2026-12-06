@@ -1,0 +1,7 @@
+http://localhost/ujikom_pemrogram%20muda/update_pengguna.php?id=999999
+http://localhost/ujikom_pemrogram%20muda/pengguna/edit?id=999999
+http://localhost/ujikom_pemrogram%20muda/delete.php
+http://localhost/ujikom_pemrogram%20muda/delete.php?id=1
+http://localhost/ujikom_pemrogram%20muda/delete.php?table=pengguna
+http://localhost/ujikom_pemrogram%20muda/delete.php?table=produk
+http://localhost/ujikom_pemrogram%20muda/update_produk.php?id=999999

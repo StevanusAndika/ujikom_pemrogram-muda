@@ -1,0 +1,28 @@
+Options -Indexes
+
+# Lindungi file .env agar tidak dapat diakses langsung melalui browser
+<Files ".env">
+    Require all denied
+</Files>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Alihkan otomatis HTTP ke HTTPS untuk domain publik/produksi
+    # Kecualikan localhost, 127.0.0.1, dan [::1] agar tidak memicu ERR_SSL_PROTOCOL_ERROR saat SSL lokal belum aktif
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=302,L,NE]
+
+    # Jangan tulis ulang request yang sudah mengarah ke direktori public/
+    RewriteRule ^public(/.*)?$ - [L]
+
+    # Arahkan halaman utama proyek ke public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Arahkan seluruh request lain yang bukan file/direktori fisik ke public/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

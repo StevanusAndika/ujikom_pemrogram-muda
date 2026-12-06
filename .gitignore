@@ -1,0 +1,7 @@
+# Abaikan file environment yang berisi kredensial sensitif
+.env
+.env.*
+!.env.example
+
+# Abaikan folder node_modules
+node_modules/

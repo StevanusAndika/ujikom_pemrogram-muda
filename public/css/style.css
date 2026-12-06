@@ -1,0 +1,786 @@
+/* ==========================================================================
+   SIMASET - Sistem Manajemen Multi-Tabel Sederhana
+   Modern Smooth Stylesheet (Tailwind-Inspired Design System)
+   ========================================================================== */
+
+/* Palet warna Slate/Indigo, radius, ukuran sidebar, dan transisi halus */
+:root {
+    --simaset-slate-50: #f8fafc;
+    --simaset-slate-100: #f1f5f9;
+    --simaset-slate-200: #e2e8f0;
+    --simaset-slate-300: #cbd5e1;
+    --simaset-slate-400: #94a3b8;
+    --simaset-slate-500: #64748b;
+    --simaset-slate-600: #475569;
+    --simaset-slate-700: #334155;
+    --simaset-slate-800: #1e293b;
+    --simaset-slate-900: #0f172a;
+    --simaset-accent-blue: #2563eb;
+    --simaset-accent-blue-hover: #1d4ed8;
+    --simaset-accent-rose: #e11d48;
+    --simaset-sidebar-width: 256px;
+    --simaset-radius-card: 1rem;
+    --simaset-radius-control: 0.65rem;
+    --simaset-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pengaturan tipografi modern dan warna dasar seluruh halaman */
+body {
+    background-color: var(--simaset-slate-50);
+    color: var(--simaset-slate-900);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+}
+
+/* Memberi jarak scroll atas agar elemen tidak tertutup topbar sticky */
+html {
+    scroll-padding-top: 80px;
+}
+
+/* ==========================================================================
+   App Shell (Sidebar Kiri + Konten Kanan)
+   ========================================================================== */
+
+/* Wadah utama pembungkus sidebar dan area konten */
+.simaset-app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar navigasi tetap di sisi kiri pada layar desktop */
+.simaset-sidebar {
+    width: var(--simaset-sidebar-width);
+    background-color: #ffffff;
+    border-right: 1px solid var(--simaset-slate-200);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Bagian header merek aplikasi di puncak sidebar */
+.simaset-sidebar-brand {
+    padding: 1.25rem 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Kotak logo gelap berinisial S seperti gaya modern SaaS */
+.simaset-brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 0.65rem;
+    background-color: var(--simaset-slate-900);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+
+.simaset-brand-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--simaset-slate-900);
+    letter-spacing: -0.01em;
+}
+
+.simaset-brand-subtitle {
+    font-size: 0.72rem;
+    color: var(--simaset-slate-500);
+    font-weight: 500;
+}
+
+/* Area daftar menu navigasi di dalam sidebar */
+.simaset-sidebar-nav {
+    flex: 1 1 auto;
+    padding: 0.5rem 0.875rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* Gaya tombol dan tautan menu utama pada sidebar */
+.simaset-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--simaset-slate-600);
+    background-color: transparent;
+    border: 0;
+    text-decoration: none;
+    transition: var(--simaset-transition);
+    cursor: pointer;
+}
+
+.simaset-nav-link i {
+    font-size: 1rem;
+}
+
+/* Efek hover lembut pada menu sidebar yang belum aktif */
+.simaset-nav-link:hover {
+    background-color: var(--simaset-slate-100);
+    color: var(--simaset-slate-900);
+}
+
+/* Status aktif menu sidebar dengan latar gelap slate-900 dan teks putih */
+.simaset-nav-link.is-active {
+    background-color: var(--simaset-slate-900);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+/* Rotasi ikon panah grup menu saat terbuka atau tertutup */
+.simaset-chevron {
+    font-size: 0.75rem !important;
+    transition: transform 0.2s ease;
+}
+
+.simaset-nav-link[aria-expanded="false"] .simaset-chevron {
+    transform: rotate(180deg);
+}
+
+/* Pembungkus daftar sub-menu di bawah grup Manajemen Data */
+.simaset-submenu {
+    padding: 0.3rem 0 0.25rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+/* Gaya tautan sub-menu (Data Pengguna & Data Produk) */
+.simaset-subnav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.65rem;
+    font-size: 0.825rem;
+    font-weight: 500;
+    color: var(--simaset-slate-500);
+    text-decoration: none;
+    transition: var(--simaset-transition);
+}
+
+.simaset-subnav-link:hover {
+    color: var(--simaset-slate-900);
+    background-color: var(--simaset-slate-50);
+}
+
+/* Penanda dot kecil di sebelah kiri item sub-menu */
+.simaset-subnav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--simaset-slate-300);
+    flex-shrink: 0;
+    transition: var(--simaset-transition);
+}
+
+/* Status aktif item sub-menu dengan latar abu-abu lembut dan dot gelap */
+.simaset-subnav-link.is-active {
+    background-color: var(--simaset-slate-100);
+    color: var(--simaset-slate-900);
+    font-weight: 600;
+}
+
+.simaset-subnav-link.is-active .simaset-subnav-dot {
+    background-color: var(--simaset-slate-900);
+}
+
+/* ==========================================================================
+   Kolom Kanan: Topbar, Konten Utama, dan Footer
+   ========================================================================== */
+
+/* Pembungkus area kanan yang bergeser sesuai lebar sidebar pada desktop */
+.simaset-content-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: var(--simaset-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Topbar putih tipis dengan efek kaca buram halus (backdrop blur) */
+.simaset-topbar {
+    height: 64px;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--simaset-slate-200);
+    padding: 0 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+/* Pill penunjuk tanggal Bahasa Indonesia dan jam realtime sejajar dengan header */
+.simaset-datetime-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.95rem;
+    background-color: #ffffff;
+    border: 1px solid var(--simaset-slate-200);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--simaset-slate-600);
+    white-space: nowrap;
+}
+
+.simaset-datetime-sep {
+    color: var(--simaset-slate-300);
+    font-weight: 700;
+}
+
+/* Menggunakan tabular-nums agar lebar angka jam tetap stabil setiap detik */
+.simaset-clock-text {
+    font-weight: 700;
+    color: var(--simaset-slate-900);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Area utama tempat kartu statistik, filter, dan tabel dirender */
+.simaset-main {
+    flex: 1 0 auto;
+    padding: 1.75rem 1.75rem 2.25rem;
+}
+
+/* Pembatas lebar maksimum konten agar tampilan tetap proporsional di layar lebar */
+.simaset-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Tipografi Header Halaman & Tombol Modern
+   ========================================================================== */
+
+.simaset-page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--simaset-slate-900);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+}
+
+.simaset-page-subtitle {
+    font-size: 0.875rem;
+    color: var(--simaset-slate-500);
+    margin-bottom: 0;
+}
+
+/* Tombol aksi utama gelap (slate-900) seperti tombol primary di Tailwind */
+.btn-simaset-dark {
+    background-color: var(--simaset-slate-900);
+    color: #ffffff;
+    border: 1px solid var(--simaset-slate-900);
+    border-radius: var(--simaset-radius-control);
+    padding: 0.525rem 1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: var(--simaset-transition);
+}
+
+.btn-simaset-dark:hover,
+.btn-simaset-dark:focus {
+    background-color: var(--simaset-slate-800);
+    border-color: var(--simaset-slate-800);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+/* Tombol aksi aksen biru modern */
+.btn-simaset-blue {
+    background-color: var(--simaset-accent-blue);
+    color: #ffffff;
+    border: 1px solid var(--simaset-accent-blue);
+    border-radius: var(--simaset-radius-control);
+    padding: 0.525rem 1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: var(--simaset-transition);
+}
+
+.btn-simaset-blue:hover,
+.btn-simaset-blue:focus {
+    background-color: var(--simaset-accent-blue-hover);
+    border-color: var(--simaset-accent-blue-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Tombol aksi aksen rose modern */
+.btn-simaset-rose {
+    background-color: var(--simaset-accent-rose);
+    color: #ffffff;
+    border: 1px solid var(--simaset-accent-rose);
+    border-radius: var(--simaset-radius-control);
+    padding: 0.525rem 1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: var(--simaset-transition);
+}
+
+.btn-simaset-rose:hover,
+.btn-simaset-rose:focus {
+    background-color: #be123c;
+    border-color: #be123c;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+}
+
+/* Tombol sekunder garis tipis putih (untuk Reset / Batal / Kembali) */
+.btn-simaset-outline {
+    background-color: #ffffff;
+    color: var(--simaset-slate-700);
+    border: 1px solid var(--simaset-slate-200);
+    border-radius: var(--simaset-radius-control);
+    padding: 0.525rem 1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: var(--simaset-transition);
+}
+
+.btn-simaset-outline:hover,
+.btn-simaset-outline:focus {
+    background-color: var(--simaset-slate-100);
+    border-color: var(--simaset-slate-300);
+    color: var(--simaset-slate-900);
+}
+
+/* ==========================================================================
+   Kartu Ringkasan Statistik & Kartu Filter
+   ========================================================================== */
+
+/* Kartu statistik ringkasan 3 kolom dengan sudut membulat 1rem dan transisi hover */
+.simaset-stat-card {
+    background-color: #ffffff;
+    border: 1px solid var(--simaset-slate-200);
+    border-radius: var(--simaset-radius-card);
+    padding: 1.25rem 1.35rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: var(--simaset-transition);
+    height: 100%;
+}
+
+.simaset-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--simaset-slate-300);
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+}
+
+.simaset-stat-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--simaset-slate-500);
+    margin-bottom: 0.45rem;
+}
+
+.simaset-stat-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--simaset-slate-900);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.simaset-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+/* Kartu bar pencarian & filter cepat bergaya horizontal */
+.simaset-filter-card {
+    background-color: #ffffff;
+    border: 1px solid var(--simaset-slate-200);
+    border-radius: var(--simaset-radius-card);
+    padding: 1.1rem 1.25rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.simaset-field-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--simaset-slate-700);
+    margin-bottom: 0.35rem;
+}
+
+/* Penyesuaian gaya input & select Bootstrap agar seragam dengan Tailwind UI */
+.form-control,
+.form-select {
+    border: 1px solid var(--simaset-slate-200);
+    border-radius: var(--simaset-radius-control);
+    font-size: 0.86rem;
+    padding: 0.525rem 0.85rem;
+    color: var(--simaset-slate-900);
+    transition: var(--simaset-transition);
+}
+
+.form-control::placeholder {
+    color: var(--simaset-slate-400);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--simaset-slate-900);
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Pembungkus kolom pencarian agar tombol hapus (x) menempel rapi di pojok kanan dalam input */
+.simaset-search-input {
+    padding-right: 2.35rem;
+}
+
+.simaset-search-clear {
+    position: absolute;
+    right: 0.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 9999px;
+    background-color: transparent;
+    color: var(--simaset-slate-400);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: var(--simaset-transition);
+}
+
+.simaset-search-clear:hover {
+    background-color: var(--simaset-slate-100);
+    color: var(--simaset-slate-900);
+}
+
+/* ==========================================================================
+   Kartu Tabel Data, Badge, dan Tombol Aksi
+   ========================================================================== */
+
+/* Kartu pembungkus tabel data dan formulir edit */
+.simaset-card {
+    background-color: #ffffff;
+    border: 1px solid var(--simaset-slate-200);
+    border-radius: var(--simaset-radius-card);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    overflow: hidden;
+}
+
+.simaset-card .card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--simaset-slate-100);
+    padding: 1rem 1.35rem;
+}
+
+/* Gaya header tabel uppercase kecil dengan warna slate lembut */
+.table thead th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--simaset-slate-500);
+    background-color: var(--simaset-slate-50);
+    border-bottom: 1px solid var(--simaset-slate-200);
+    padding: 0.8rem 1rem;
+    white-space: nowrap;
+}
+
+/* Gaya baris data tabel dengan garis pemisah halus dan efek hover lembut */
+.table tbody td {
+    padding: 0.9rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--simaset-slate-100);
+    font-size: 0.875rem;
+    color: var(--simaset-slate-700);
+}
+
+.table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background-color: var(--simaset-slate-50);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Pill ID record di dalam tabel */
+.simaset-id-pill {
+    display: inline-block;
+    padding: 0.22rem 0.55rem;
+    border-radius: 0.45rem;
+    background-color: var(--simaset-slate-100);
+    color: var(--simaset-slate-700);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+/* Pill indikator stok produk */
+.simaset-stock-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.simaset-stock-ok {
+    background-color: #ecfdf5;
+    color: #047857;
+}
+
+.simaset-stock-low {
+    background-color: #fffbeb;
+    color: #b45309;
+}
+
+.simaset-stock-empty {
+    background-color: var(--simaset-slate-100);
+    color: var(--simaset-slate-500);
+}
+
+/* Tombol aksi Edit & Hapus bergaya lembut modern */
+.btn-action {
+    white-space: nowrap;
+}
+
+.btn-action-edit {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 0;
+    border-radius: 0.55rem;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: var(--simaset-transition);
+}
+
+.btn-action-edit:hover {
+    background-color: #fde68a;
+    color: #78350f;
+}
+
+.btn-action-delete {
+    background-color: #ffe4e6;
+    color: #be123c;
+    border: 0;
+    border-radius: 0.55rem;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: var(--simaset-transition);
+}
+
+.btn-action-delete:hover {
+    background-color: #fecdd3;
+    color: #9f1239;
+}
+
+/* Tampilan pesan kosong ketika belum ada data atau hasil filter kosong */
+.empty-state {
+    padding: 3rem 1.5rem;
+    color: var(--simaset-slate-400);
+    font-size: 0.875rem;
+}
+
+.empty-state i {
+    font-size: 2rem;
+    color: var(--simaset-slate-300);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* Footer kartu tabel untuk keterangan jumlah data tampil dan pagination */
+.simaset-table-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--simaset-slate-100);
+    padding: 0.9rem 1.35rem;
+}
+
+/* Gaya tombol pagination modern bergaya Tailwind CSS */
+.simaset-pagination {
+    gap: 0.3rem;
+}
+
+.simaset-pagination .page-link {
+    border: 1px solid var(--simaset-slate-200);
+    border-radius: 0.55rem !important;
+    color: var(--simaset-slate-600);
+    background-color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+    transition: var(--simaset-transition);
+}
+
+.simaset-pagination .page-link:hover {
+    background-color: var(--simaset-slate-100);
+    border-color: var(--simaset-slate-300);
+    color: var(--simaset-slate-900);
+}
+
+.simaset-pagination .page-item.active .page-link {
+    background-color: var(--simaset-slate-900);
+    border-color: var(--simaset-slate-900);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.simaset-pagination .page-item.disabled .page-link {
+    background-color: var(--simaset-slate-50);
+    border-color: var(--simaset-slate-200);
+    color: var(--simaset-slate-300);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Modal Bootstrap Bergaya Tailwind
+   ========================================================================== */
+
+.simaset-modal .modal-content {
+    border: 1px solid var(--simaset-slate-200);
+    border-radius: 1rem;
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+}
+
+.simaset-modal .modal-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--simaset-slate-100);
+    padding: 1.15rem 1.5rem;
+}
+
+.simaset-modal .modal-footer {
+    background-color: var(--simaset-slate-50);
+    border-top: 1px solid var(--simaset-slate-100);
+    padding: 0.9rem 1.5rem;
+}
+
+/* ==========================================================================
+   Footer & Badge Metrik Performa
+   ========================================================================== */
+
+.simaset-footer {
+    border-top: 1px solid var(--simaset-slate-200);
+    background-color: #ffffff;
+    padding: 1rem 1.75rem;
+}
+
+.simaset-metric-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    background-color: var(--simaset-slate-50);
+    border: 1px solid var(--simaset-slate-200);
+    border-radius: 0.6rem;
+    font-size: 0.75rem;
+    color: var(--simaset-slate-600);
+}
+
+.simaset-metric-pill strong {
+    color: var(--simaset-slate-900);
+    font-weight: 600;
+}
+
+.simaset-metric-pill-amber {
+    background-color: #fffbeb;
+    border-color: #fde68a;
+}
+
+/* ==========================================================================
+   Responsif Layar Tablet & Ponsel (< 992px dan <= 576px)
+   ========================================================================== */
+
+/* Overlay latar gelap saat sidebar drawer terbuka di mobile */
+.simaset-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 1035;
+}
+
+.simaset-sidebar-backdrop.is-visible {
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    /* Sembunyikan sidebar ke kiri layar secara bawaan di mobile/tablet */
+    .simaset-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .simaset-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    /* Hilangkan margin kiri konten agar memenuhi lebar layar */
+    .simaset-content-wrapper {
+        margin-left: 0;
+    }
+
+    .simaset-topbar {
+        padding: 0 1rem;
+    }
+
+    .simaset-main {
+        padding: 1.25rem 1rem 1.75rem;
+    }
+
+    .simaset-footer {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-header-stack {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 0.75rem;
+    }
+
+    .card-header-stack .btn {
+        width: 100%;
+    }
+}
