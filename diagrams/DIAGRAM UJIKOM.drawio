@@ -189,7 +189,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="_YixKrU82YSgGZjLfoI5" name="Flowchart Pengguna">
-    <mxGraphModel dx="1246" dy="625" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -251,25 +251,34 @@
         <mxCell id="E6WMhwn9AwXki8NR8wJl-14" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Data Sudah Ada" vertex="1">
           <mxGeometry height="60" width="120" x="450" y="515" as="geometry" />
         </mxCell>
-        <mxCell id="E6WMhwn9AwXki8NR8wJl-18" edge="1" parent="1" source="E6WMhwn9AwXki8NR8wJl-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+        <mxCell id="E6WMhwn9AwXki8NR8wJl-18" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
           <mxGeometry relative="1" as="geometry">
+            <mxPoint x="330" y="700" as="sourcePoint" />
             <mxPoint x="330" y="760" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="E6WMhwn9AwXki8NR8wJl-16" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Simpan Data" vertex="1">
-          <mxGeometry height="60" width="120" x="270" y="640" as="geometry" />
-        </mxCell>
         <mxCell id="QguXXJNpgi7YmCa_d30a-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="End" vertex="1">
-          <mxGeometry height="50" width="120" x="270" y="760" as="geometry" />
+          <mxGeometry height="50" width="120" x="270" y="860" as="geometry" />
         </mxCell>
         <mxCell id="SNHNERSiXrnNygoGK5U6-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=15;" value="Flowchart Halaman Pengguna" vertex="1">
           <mxGeometry height="30" width="319" x="190" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="HwV9XAReaiY9Nh49gBro-3" edge="1" parent="1" source="HwV9XAReaiY9Nh49gBro-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="330" y="860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HwV9XAReaiY9Nh49gBro-1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Data Berhasil Disimpan" vertex="1">
+          <mxGeometry height="60" width="120" x="270" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="HwV9XAReaiY9Nh49gBro-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Simpan Data" vertex="1">
+          <mxGeometry height="60" width="120" x="270" y="640" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram id="PqeZ8uhZINXS9gRziKbV" name="Flowchart Produk">
-    <mxGraphModel dx="1483" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1258" dy="625" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -331,19 +340,27 @@
         <mxCell id="pXm24zIHM7t9K9w2Pb2p-13" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Data Sudah Ada" vertex="1">
           <mxGeometry height="60" width="120" x="490" y="705" as="geometry" />
         </mxCell>
-        <mxCell id="pXm24zIHM7t9K9w2Pb2p-14" edge="1" parent="1" source="pXm24zIHM7t9K9w2Pb2p-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+        <mxCell id="CMqyvd5EFKitHCaepunf-3" edge="1" parent="1" source="pXm24zIHM7t9K9w2Pb2p-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="370" y="950" as="targetPoint" />
+            <mxPoint x="380.0000000000002" y="1029.9999999999998" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="pXm24zIHM7t9K9w2Pb2p-15" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Simpan Data" vertex="1">
-          <mxGeometry height="60" width="120" x="310" y="830" as="geometry" />
+        <mxCell id="pXm24zIHM7t9K9w2Pb2p-15" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Data Berhasil Disimpan" vertex="1">
+          <mxGeometry height="60" width="120" x="320" y="930" as="geometry" />
         </mxCell>
         <mxCell id="pXm24zIHM7t9K9w2Pb2p-16" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="End" vertex="1">
-          <mxGeometry height="50" width="120" x="310" y="950" as="geometry" />
+          <mxGeometry height="50" width="120" x="320" y="1029" as="geometry" />
         </mxCell>
         <mxCell id="8j3G75E5_d_XxGXK5DU9-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=15;" value="Flowchart Halaman Produk" vertex="1">
           <mxGeometry height="30" width="319" x="220.5" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="CMqyvd5EFKitHCaepunf-2" edge="1" parent="1" source="CMqyvd5EFKitHCaepunf-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380.0000000000002" y="929.9999999999998" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMqyvd5EFKitHCaepunf-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Simpan Data" vertex="1">
+          <mxGeometry height="60" width="120" x="320" y="831" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
@@ -445,7 +462,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="xnDAoD7gFyTzon2_HzjD" name="Activity Diagram Produk">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="964" dy="479" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -456,7 +473,7 @@
           <mxGeometry height="220" width="390" x="235" y="195" as="geometry" />
         </mxCell>
         <mxCell id="YfunfV5zpKW8Ad8gmv-c-3" parent="1" style="html=1;dashed=0;whiteSpace=wrap;rotation=90;" value="" vertex="1">
-          <mxGeometry height="220" width="390" x="455" y="195" as="geometry" />
+          <mxGeometry height="220" width="390" x="465" y="195" as="geometry" />
         </mxCell>
         <mxCell id="YfunfV5zpKW8Ad8gmv-c-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Admin" vertex="1">
           <mxGeometry height="30" width="100" x="140" y="120" as="geometry" />
@@ -531,7 +548,7 @@
         <mxCell id="YfunfV5zpKW8Ad8gmv-c-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Iya" vertex="1">
           <mxGeometry height="30" width="60" x="464" y="340" as="geometry" />
         </mxCell>
-        <mxCell id="YfunfV5zpKW8Ad8gmv-c-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=15;" value="Activity Diagram Halaman Pengguna" vertex="1">
+        <mxCell id="YfunfV5zpKW8Ad8gmv-c-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=15;" value="Activity Diagram Halaman Produk" vertex="1">
           <mxGeometry height="30" width="319" x="240" y="60" as="geometry" />
         </mxCell>
         <mxCell id="XhQfQlgAy_AlpFFX-o4W-1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;" value="" vertex="1">
