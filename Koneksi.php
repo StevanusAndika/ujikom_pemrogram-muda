@@ -387,4 +387,9 @@ function render_view(string $pathRelatifView, array $dataUntukView = []): void
     require __DIR__ . '/views/' . ltrim($pathRelatifView, '/');
     require __DIR__ . '/views/template/footer.php';
 }
+
+// Memuat kelas-kelas Model OOP untuk entitas CRUD (BaseModel, Produk, Pengguna)
+require_once __DIR__ . '/app/models/BaseModel.php';
+require_once __DIR__ . '/app/models/Produk.php';
+require_once __DIR__ . '/app/models/Pengguna.php';
 ?>

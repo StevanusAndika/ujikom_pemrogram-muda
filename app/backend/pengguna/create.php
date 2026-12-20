@@ -36,8 +36,10 @@ if (!$hasilValidasiPengguna['valid']) {
 }
 
 try {
+    $modelPengguna = new Pengguna($koneksiDatabase);
+
     // Periksa apakah alamat email sudah digunakan oleh pengguna lain di database
-    if (email_sudah_terdaftar($koneksiDatabase, $hasilValidasiPengguna['email'])) {
+    if ($modelPengguna->emailSudahTerdaftar($hasilValidasiPengguna['email'])) {
         $_SESSION['old_input']['pengguna'] = [
             'nama'  => $hasilValidasiPengguna['nama'],
             'email' => $hasilValidasiPengguna['email'],
@@ -51,17 +53,9 @@ try {
         );
     }
 
-    // Simpan data pengguna baru menggunakan Prepared Statement untuk mencegah SQL Injection
-    $pernyataanSimpanPengguna = $koneksiDatabase->prepare(
-        'INSERT INTO pengguna (nama, email) VALUES (?, ?)'
-    );
-    $pernyataanSimpanPengguna->bind_param(
-        'ss',
-        $hasilValidasiPengguna['nama'],
-        $hasilValidasiPengguna['email']
-    );
-    $pernyataanSimpanPengguna->execute();
-    $pernyataanSimpanPengguna->close();
+    // Simpan data pengguna baru melalui kelas OOP Pengguna
+    $modelPengguna->isiData($hasilValidasiPengguna['nama'], $hasilValidasiPengguna['email']);
+    $modelPengguna->create();
 
     // Arahkan kembali ke halaman tujuan dengan notifikasi sukses
     redirect_to($halamanTujuanRedirect, 'success', 'Berhasil!', 'Data pengguna berhasil ditambahkan.');

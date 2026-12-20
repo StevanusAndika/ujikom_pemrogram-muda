@@ -16,14 +16,9 @@ if ($idProduk <= 0) {
     redirect_to('produk', 'error', 'Data Tidak Ditemukan', 'Parameter ID produk tidak valid.');
 }
 
-// Mengambil detail satu produk berdasarkan ID menggunakan Prepared Statement
-$pernyataanAmbilProduk = $koneksiDatabase->prepare(
-    'SELECT id_produk, nama_produk, harga, stok FROM produk WHERE id_produk = ? LIMIT 1'
-);
-$pernyataanAmbilProduk->bind_param('i', $idProduk);
-$pernyataanAmbilProduk->execute();
-$dataProduk = $pernyataanAmbilProduk->get_result()->fetch_assoc();
-$pernyataanAmbilProduk->close();
+// Mengambil detail satu produk berdasarkan ID melalui kelas OOP Produk
+$modelProduk = new Produk($koneksiDatabase);
+$dataProduk  = $modelProduk->edit($idProduk);
 
 // Jika data produk tidak ditemukan di database, arahkan ke halaman produk dengan pesan error
 if (!$dataProduk) {

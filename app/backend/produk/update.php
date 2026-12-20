@@ -21,14 +21,9 @@ if ($idProduk <= 0) {
     redirect_to('produk', 'error', 'Data Tidak Ditemukan', 'Parameter ID produk tidak valid.');
 }
 
-// Memeriksa apakah record produk dengan ID tersebut benar-benar terdaftar di database
-$pernyataanCekProduk = $koneksiDatabase->prepare(
-    'SELECT id_produk FROM produk WHERE id_produk = ? LIMIT 1'
-);
-$pernyataanCekProduk->bind_param('i', $idProduk);
-$pernyataanCekProduk->execute();
-$apakahProdukAda = $pernyataanCekProduk->get_result()->num_rows > 0;
-$pernyataanCekProduk->close();
+// Memeriksa apakah record produk dengan ID tersebut benar-benar terdaftar di database melalui kelas OOP Produk
+$modelProduk     = new Produk($koneksiDatabase);
+$apakahProdukAda = $modelProduk->apakahAda($idProduk);
 
 // Jika ID produk tidak ditemukan di database, hentikan proses dan arahkan ke halaman produk
 if (!$apakahProdukAda) {
@@ -64,19 +59,9 @@ try {
     $hargaProduk = (int) $hasilValidasiProduk['harga'];
     $stokProduk  = (int) $hasilValidasiProduk['stok'];
 
-    // Memperbarui data produk di database menggunakan Prepared Statement
-    $pernyataanPerbaruiProduk = $koneksiDatabase->prepare(
-        'UPDATE produk SET nama_produk = ?, harga = ?, stok = ? WHERE id_produk = ?'
-    );
-    $pernyataanPerbaruiProduk->bind_param(
-        'siii',
-        $hasilValidasiProduk['nama_produk'],
-        $hargaProduk,
-        $stokProduk,
-        $idProduk
-    );
-    $pernyataanPerbaruiProduk->execute();
-    $pernyataanPerbaruiProduk->close();
+    // Memperbarui data produk di database melalui kelas OOP Produk
+    $modelProduk->isiData($hasilValidasiProduk['nama_produk'], $hargaProduk, $stokProduk);
+    $modelProduk->update($idProduk);
 
     // Arahkan kembali ke halaman manajemen produk disertai notifikasi pembaruan berhasil
     redirect_to('produk', 'success', 'Berhasil!', 'Data produk berhasil diperbarui.');

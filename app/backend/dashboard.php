@@ -12,21 +12,9 @@ require_once __DIR__ . '/../../Koneksi.php';
 // Mencatat waktu awal sebelum eksekusi query untuk mengukur performa pembacaan data
 $waktuMulaiQuery = microtime(true);
 
-// Mengambil seluruh data pengguna terbaru dari tabel pengguna menggunakan Prepared Statement
-$pernyataanQueryPengguna = $koneksiDatabase->prepare(
-    'SELECT id_pengguna, nama, email FROM pengguna ORDER BY id_pengguna DESC'
-);
-$pernyataanQueryPengguna->execute();
-$daftarPengguna = $pernyataanQueryPengguna->get_result()->fetch_all(MYSQLI_ASSOC);
-$pernyataanQueryPengguna->close();
-
-// Mengambil seluruh data produk terbaru dari tabel produk menggunakan Prepared Statement
-$pernyataanQueryProduk = $koneksiDatabase->prepare(
-    'SELECT id_produk, nama_produk, harga, stok FROM produk ORDER BY id_produk DESC'
-);
-$pernyataanQueryProduk->execute();
-$daftarProduk = $pernyataanQueryProduk->get_result()->fetch_all(MYSQLI_ASSOC);
-$pernyataanQueryProduk->close();
+// Mengambil seluruh data pengguna dan produk melalui kelas OOP masing-masing
+$daftarPengguna = (new Pengguna($koneksiDatabase))->index();
+$daftarProduk   = (new Produk($koneksiDatabase))->index();
 
 // Menghitung total waktu eksekusi kedua query dalam satuan milidetik
 $durasiQueryMilidetik = round((microtime(true) - $waktuMulaiQuery) * 1000, 2);

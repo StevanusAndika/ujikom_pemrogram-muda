@@ -251,7 +251,40 @@ class ProdukTest
     }
 
     /**
-     * Menguji alur lengkap CRUD (Create, Read, Update, Delete) tabel produk menggunakan Prepared Statement.
+     * Menguji struktur OOP kelas Produk (pewarisan dari BaseModel, getter/setter, dan proteksi koneksi null).
+     *
+     * @return void
+     */
+    public function testKelasOopProdukPewarisanDanEnkapsulasi(): void
+    {
+        TestHelper::assertBenar(class_exists('BaseModel'), 'Kelas abstrak BaseModel harus tersedia.');
+        TestHelper::assertBenar(class_exists('Produk'), 'Kelas Produk harus tersedia.');
+
+        $produk = new Produk(null);
+        TestHelper::assertBenar($produk instanceof BaseModel, 'Produk wajib mewarisi BaseModel.');
+
+        $produk->isiData("  Monitor 27 Inci\0  ", 3200000, 14);
+        TestHelper::assertSama(0, $produk->getIdProduk());
+        TestHelper::assertSama('Monitor 27 Inci', $produk->getNamaProduk());
+        TestHelper::assertSama(3200000, $produk->getHarga());
+        TestHelper::assertSama(14, $produk->getStok());
+
+        $produk->setNamaProduk('  Monitor 24 Inci  ')->setHarga(2100000)->setStok(7);
+        TestHelper::assertSama('Monitor 24 Inci', $produk->getNamaProduk());
+        TestHelper::assertSama(2100000, $produk->getHarga());
+        TestHelper::assertSama(7, $produk->getStok());
+
+        $melemparException = false;
+        try {
+            $produk->index();
+        } catch (RuntimeException $e) {
+            $melemparException = true;
+        }
+        TestHelper::assertBenar($melemparException, 'Pemanggilan query tanpa koneksi MySQLi harus melempar RuntimeException.');
+    }
+
+    /**
+     * Menguji alur lengkap CRUD (Create, Read, Update, Delete) tabel produk melalui kelas OOP Produk.
      *
      * @return void
      */
@@ -263,50 +296,38 @@ class ProdukTest
 
         $db->begin_transaction();
         try {
-            // 1. Create: Tambahkan produk baru ke tabel produk
-            $stmtCreate = $db->prepare('INSERT INTO produk (nama_produk, harga, stok) VALUES (?, ?, ?)');
-            $hargaAwal = 2500000;
-            $stokAwal  = 8;
-            $stmtCreate->bind_param('sii', $namaProdukAwal, $hargaAwal, $stokAwal);
-            $stmtCreate->execute();
-            $idProduk = (int) $db->insert_id;
-            $stmtCreate->close();
-            TestHelper::assertBenar($idProduk > 0, 'ID produk hasil insert harus lebih dari 0.');
+            $produkModel = new Produk($db);
 
-            // 2. Read: Baca kembali data produk yang baru disimpan
-            $stmtRead = $db->prepare('SELECT id_produk, nama_produk, harga, stok FROM produk WHERE id_produk = ? LIMIT 1');
-            $stmtRead->bind_param('i', $idProduk);
-            $stmtRead->execute();
-            $dataBaca = $stmtRead->get_result()->fetch_assoc();
-            $stmtRead->close();
+            // 1. Create: Tambahkan produk baru melalui method create()
+            $produkModel->isiData($namaProdukAwal, 2500000, 8);
+            TestHelper::assertBenar($produkModel->create(), 'Method create() harus mengembalikan true.');
+            $idProduk = $produkModel->getIdProduk();
+            TestHelper::assertBenar($idProduk > 0, 'ID produk hasil create() harus lebih dari 0.');
+
+            // 2. Read (index & edit): Baca kembali data produk melalui method OOP
+            $semuaProduk = $produkModel->index();
+            TestHelper::assertBenar(count($semuaProduk) >= 1, 'Method index() harus mengembalikan minimal 1 produk.');
+
+            $dataBaca = $produkModel->edit($idProduk);
+            TestHelper::assertBenar($dataBaca !== null, 'Method edit() harus menemukan produk yang baru dibuat.');
             TestHelper::assertSama($namaProdukAwal, $dataBaca['nama_produk'] ?? null);
             TestHelper::assertSama(2500000, (int) ($dataBaca['harga'] ?? 0));
             TestHelper::assertSama(8, (int) ($dataBaca['stok'] ?? 0));
 
-            // 3. Update: Perbarui nama produk, harga, dan stok (menggunakan nilai aman untuk kolom INT maupun BIGINT)
-            $stmtUpdate = $db->prepare('UPDATE produk SET nama_produk = ?, harga = ?, stok = ? WHERE id_produk = ?');
-            $hargaUbah = 3750000;
-            $stokUbah  = 3;
-            $stmtUpdate->bind_param('siii', $namaProdukUbah, $hargaUbah, $stokUbah, $idProduk);
-            $stmtUpdate->execute();
-            $stmtUpdate->close();
+            // 3. Update: Perbarui data produk melalui method update()
+            $produkModel->isiData($namaProdukUbah, 3750000, 3);
+            TestHelper::assertBenar($produkModel->update($idProduk), 'Method update() harus mengembalikan true.');
 
-            $stmtVerify = $db->prepare('SELECT nama_produk, harga, stok FROM produk WHERE id_produk = ? LIMIT 1');
-            $stmtVerify->bind_param('i', $idProduk);
-            $stmtVerify->execute();
-            $dataSetelahUbah = $stmtVerify->get_result()->fetch_assoc();
-            $stmtVerify->close();
+            $dataSetelahUbah = $produkModel->edit($idProduk);
             TestHelper::assertSama($namaProdukUbah, $dataSetelahUbah['nama_produk'] ?? null);
             TestHelper::assertSama(3750000, (int) ($dataSetelahUbah['harga'] ?? 0));
             TestHelper::assertSama(3, (int) ($dataSetelahUbah['stok'] ?? 0));
+            TestHelper::assertSalah($produkModel->update(0), 'Method update(0) harus mengembalikan false.');
 
-            // 4. Delete: Hapus produk dan verifikasi tepat 1 baris terhapus
-            $stmtDelete = $db->prepare('DELETE FROM produk WHERE id_produk = ?');
-            $stmtDelete->bind_param('i', $idProduk);
-            $stmtDelete->execute();
-            $jumlahTerhapus = $stmtDelete->affected_rows;
-            $stmtDelete->close();
-            TestHelper::assertSama(1, $jumlahTerhapus, 'Proses hapus produk harus menghapus tepat 1 baris.');
+            // 4. Delete: Hapus produk melalui method delete()
+            TestHelper::assertBenar($produkModel->delete($idProduk), 'Method delete() harus menghapus tepat 1 baris.');
+            TestHelper::assertSalah($produkModel->delete($idProduk), 'Penghapusan ulang ID yang sudah terhapus harus false.');
+            TestHelper::assertSama(null, $produkModel->edit($idProduk), 'Produk yang dihapus tidak boleh ditemukan lagi.');
         } finally {
             // Batalkan perubahan transaksi agar database tetap bersih seperti kondisi awal
             $db->rollback();

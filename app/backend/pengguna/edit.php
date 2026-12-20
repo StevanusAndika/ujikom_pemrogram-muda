@@ -16,14 +16,9 @@ if ($idPengguna <= 0) {
     redirect_to('pengguna', 'error', 'Data Tidak Ditemukan', 'Parameter ID pengguna tidak valid.');
 }
 
-// Mengambil data satu pengguna berdasarkan ID menggunakan Prepared Statement
-$pernyataanAmbilPengguna = $koneksiDatabase->prepare(
-    'SELECT id_pengguna, nama, email FROM pengguna WHERE id_pengguna = ? LIMIT 1'
-);
-$pernyataanAmbilPengguna->bind_param('i', $idPengguna);
-$pernyataanAmbilPengguna->execute();
-$dataPengguna = $pernyataanAmbilPengguna->get_result()->fetch_assoc();
-$pernyataanAmbilPengguna->close();
+// Mengambil data satu pengguna berdasarkan ID melalui kelas OOP Pengguna
+$modelPengguna = new Pengguna($koneksiDatabase);
+$dataPengguna  = $modelPengguna->edit($idPengguna);
 
 // Jika data pengguna tidak ditemukan di database, arahkan ke halaman pengguna dengan pesan error
 if (!$dataPengguna) {

@@ -1,4 +1,4 @@
-<?php
+                                       <?php
 /**
  * Handler Create Produk (app/backend/produk/create.php).
  *
@@ -45,18 +45,10 @@ try {
     $hargaProduk = (int) $hasilValidasiProduk['harga'];
     $stokProduk  = (int) $hasilValidasiProduk['stok'];
 
-    // Menyimpan data produk baru ke database menggunakan Prepared Statement
-    $pernyataanSimpanProduk = $koneksiDatabase->prepare(
-        'INSERT INTO produk (nama_produk, harga, stok) VALUES (?, ?, ?)'
-    );
-    $pernyataanSimpanProduk->bind_param(
-        'sii',
-        $hasilValidasiProduk['nama_produk'],
-        $hargaProduk,
-        $stokProduk
-    );
-    $pernyataanSimpanProduk->execute();
-    $pernyataanSimpanProduk->close();
+    // Menyimpan data produk baru ke database melalui kelas OOP Produk
+    $modelProduk = new Produk($koneksiDatabase);
+    $modelProduk->isiData($hasilValidasiProduk['nama_produk'], $hargaProduk, $stokProduk);
+    $modelProduk->create();
 
     // Arahkan kembali ke halaman tujuan disertai notifikasi sukses
     redirect_to($halamanTujuanRedirect, 'success', 'Berhasil!', 'Data produk berhasil ditambahkan.');

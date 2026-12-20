@@ -12,13 +12,9 @@ require_once __DIR__ . '/../../../Koneksi.php';
 // Mencatat waktu mulai query untuk pemantauan kecepatan akses database
 $waktuMulaiQuery = microtime(true);
 
-// Menyiapkan dan menjalankan query untuk mengambil seluruh data pengguna urut dari ID terbaru
-$pernyataanQueryPengguna = $koneksiDatabase->prepare(
-    'SELECT id_pengguna, nama, email FROM pengguna ORDER BY id_pengguna DESC'
-);
-$pernyataanQueryPengguna->execute();
-$daftarPengguna = $pernyataanQueryPengguna->get_result()->fetch_all(MYSQLI_ASSOC);
-$pernyataanQueryPengguna->close();
+// Mengambil seluruh data pengguna melalui kelas OOP Pengguna
+$modelPengguna  = new Pengguna($koneksiDatabase);
+$daftarPengguna = $modelPengguna->index();
 
 // Menghitung lama eksekusi query dalam milidetik
 $durasiQueryMilidetik = round((microtime(true) - $waktuMulaiQuery) * 1000, 2);

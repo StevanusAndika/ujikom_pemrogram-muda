@@ -21,14 +21,9 @@ if ($idProduk <= 0) {
 }
 
 try {
-    // Menjalankan query DELETE untuk menghapus baris produk sesuai ID menggunakan Prepared Statement
-    $pernyataanHapusProduk = $koneksiDatabase->prepare('DELETE FROM produk WHERE id_produk = ?');
-    $pernyataanHapusProduk->bind_param('i', $idProduk);
-    $pernyataanHapusProduk->execute();
-
-    // Memeriksa apakah ada baris produk yang terhapus dari database
-    $apakahDataTerhapus = $pernyataanHapusProduk->affected_rows > 0;
-    $pernyataanHapusProduk->close();
+    // Menghapus data produk berdasarkan ID melalui kelas OOP Produk
+    $modelProduk        = new Produk($koneksiDatabase);
+    $apakahDataTerhapus = $modelProduk->delete($idProduk);
 
     // Jika tidak ada baris yang terpengaruh, beri tahu bahwa data tidak ditemukan atau sudah terhapus
     if (!$apakahDataTerhapus) {

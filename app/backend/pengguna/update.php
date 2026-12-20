@@ -21,14 +21,9 @@ if ($idPengguna <= 0) {
     redirect_to('pengguna', 'error', 'Data Tidak Ditemukan', 'Parameter ID pengguna tidak valid.');
 }
 
-// Memastikan record pengguna dengan ID tersebut benar-benar ada di database sebelum diperbarui
-$pernyataanCekPengguna = $koneksiDatabase->prepare(
-    'SELECT id_pengguna FROM pengguna WHERE id_pengguna = ? LIMIT 1'
-);
-$pernyataanCekPengguna->bind_param('i', $idPengguna);
-$pernyataanCekPengguna->execute();
-$apakahPenggunaAda = $pernyataanCekPengguna->get_result()->num_rows > 0;
-$pernyataanCekPengguna->close();
+// Memastikan record pengguna dengan ID tersebut benar-benar ada di database melalui kelas OOP Pengguna
+$modelPengguna     = new Pengguna($koneksiDatabase);
+$apakahPenggunaAda = $modelPengguna->apakahAda($idPengguna);
 
 // Jika ID pengguna tidak ada di database, hentikan proses dan arahkan ke halaman pengguna
 if (!$apakahPenggunaAda) {
@@ -55,8 +50,8 @@ if (!$hasilValidasiPengguna['valid']) {
 }
 
 try {
-    // Periksa keunikan email dengan mengecualikan ID pengguna yang sedang diubah=
-    if (email_sudah_terdaftar($koneksiDatabase, $hasilValidasiPengguna['email'], $idPengguna)) {
+    // Periksa keunikan email dengan mengecualikan ID pengguna yang sedang diubah
+    if ($modelPengguna->emailSudahTerdaftar($hasilValidasiPengguna['email'], $idPengguna)) {
         $_SESSION['old_input']['edit_pengguna'] = [
             'id_pengguna' => $idPengguna,
             'nama'        => $hasilValidasiPengguna['nama'],
@@ -71,18 +66,9 @@ try {
         );
     }
 
-    // Perbarui nama dan email pengguna di database menggunakan Prepared Statement
-    $pernyataanPerbaruiPengguna = $koneksiDatabase->prepare(
-        'UPDATE pengguna SET nama = ?, email = ? WHERE id_pengguna = ?'
-    );
-    $pernyataanPerbaruiPengguna->bind_param(
-        'ssi',
-        $hasilValidasiPengguna['nama'],
-        $hasilValidasiPengguna['email'],
-        $idPengguna
-    );
-    $pernyataanPerbaruiPengguna->execute();
-    $pernyataanPerbaruiPengguna->close();
+    // Perbarui nama dan email pengguna di database melalui kelas OOP Pengguna
+    $modelPengguna->isiData($hasilValidasiPengguna['nama'], $hasilValidasiPengguna['email']);
+    $modelPengguna->update($idPengguna);
 
     // Arahkan kembali ke halaman manajemen pengguna disertai pesan berhasil
     redirect_to('pengguna', 'success', 'Berhasil!', 'Data pengguna berhasil diperbarui.');

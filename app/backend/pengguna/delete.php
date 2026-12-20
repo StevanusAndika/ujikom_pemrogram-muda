@@ -21,14 +21,9 @@ if ($idPengguna <= 0) {
 }
 
 try {
-    // Menjalankan query DELETE berdasarkan ID pengguna menggunakan Prepared Statement
-    $pernyataanHapusPengguna = $koneksiDatabase->prepare('DELETE FROM pengguna WHERE id_pengguna = ?');
-    $pernyataanHapusPengguna->bind_param('i', $idPengguna);
-    $pernyataanHapusPengguna->execute();
-
-    // Memeriksa apakah ada baris data yang benar-benar terhapus dari database
-    $apakahDataTerhapus = $pernyataanHapusPengguna->affected_rows > 0;
-    $pernyataanHapusPengguna->close();
+    // Menghapus data pengguna berdasarkan ID melalui kelas OOP Pengguna
+    $modelPengguna      = new Pengguna($koneksiDatabase);
+    $apakahDataTerhapus = $modelPengguna->delete($idPengguna);
 
     // Jika tidak ada baris yang terhapus, berarti data tidak ditemukan atau sudah dihapus sebelumnya
     if (!$apakahDataTerhapus) {

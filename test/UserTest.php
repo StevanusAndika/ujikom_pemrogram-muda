@@ -313,58 +313,79 @@ class UserTest
     }
 
     /**
-     * Menguji alur lengkap CRUD (Create, Read, Update, Delete) tabel pengguna menggunakan Prepared Statement.
+     * Menguji struktur OOP kelas Pengguna (pewarisan dari BaseModel, getter/setter, dan proteksi koneksi null).
+     *
+     * @return void
+     */
+    public function testKelasOopPenggunaPewarisanDanEnkapsulasi(): void
+    {
+        TestHelper::assertBenar(class_exists('BaseModel'), 'Kelas abstrak BaseModel harus tersedia.');
+        TestHelper::assertBenar(class_exists('Pengguna'), 'Kelas Pengguna harus tersedia.');
+
+        $pengguna = new Pengguna(null);
+        TestHelper::assertBenar($pengguna instanceof BaseModel, 'Pengguna wajib mewarisi BaseModel.');
+
+        $pengguna->isiData("  Budi Santoso\0  ", '  budi@example.com  ');
+        TestHelper::assertSama(0, $pengguna->getIdPengguna());
+        TestHelper::assertSama('Budi Santoso', $pengguna->getNama());
+        TestHelper::assertSama('budi@example.com', $pengguna->getEmail());
+
+        $pengguna->setNama('  Siti Aminah  ')->setEmail('  siti@example.com  ');
+        TestHelper::assertSama('Siti Aminah', $pengguna->getNama());
+        TestHelper::assertSama('siti@example.com', $pengguna->getEmail());
+
+        $melemparException = false;
+        try {
+            $pengguna->index();
+        } catch (RuntimeException $e) {
+            $melemparException = true;
+        }
+        TestHelper::assertBenar($melemparException, 'Pemanggilan query tanpa koneksi MySQLi harus melempar RuntimeException.');
+    }
+
+    /**
+     * Menguji alur lengkap CRUD (Create, Read, Update, Delete) tabel pengguna melalui kelas OOP Pengguna.
      *
      * @return void
      */
     public function testSiklusCrudPenggunaDiDatabase(): void
     {
         $db = TestHelper::wajibDatabase($this->koneksiDatabase);
-        $emailAwal  = 'crud.awal.' . uniqid('', true) . '@example.com';
-        $emailUbah  = 'crud.ubah.' . uniqid('', true) . '@example.com';
+        $emailAwal = 'crud.awal.' . uniqid('', true) . '@example.com';
+        $emailUbah = 'crud.ubah.' . uniqid('', true) . '@example.com';
 
         $db->begin_transaction();
         try {
-            // 1. Create: Simpan pengguna baru
-            $stmtCreate = $db->prepare('INSERT INTO pengguna (nama, email) VALUES (?, ?)');
-            $namaAwal = 'Andika Uji';
-            $stmtCreate->bind_param('ss', $namaAwal, $emailAwal);
-            $stmtCreate->execute();
-            $idPengguna = (int) $db->insert_id;
-            $stmtCreate->close();
-            TestHelper::assertBenar($idPengguna > 0, 'ID pengguna hasil insert harus lebih dari 0.');
+            $penggunaModel = new Pengguna($db);
 
-            // 2. Read: Ambil kembali pengguna berdasarkan ID
-            $stmtRead = $db->prepare('SELECT id_pengguna, nama, email FROM pengguna WHERE id_pengguna = ? LIMIT 1');
-            $stmtRead->bind_param('i', $idPengguna);
-            $stmtRead->execute();
-            $dataBaca = $stmtRead->get_result()->fetch_assoc();
-            $stmtRead->close();
+            // 1. Create: Simpan pengguna baru melalui method create()
+            $penggunaModel->isiData('Andika Uji', $emailAwal);
+            TestHelper::assertBenar($penggunaModel->create(), 'Method create() harus mengembalikan true.');
+            $idPengguna = $penggunaModel->getIdPengguna();
+            TestHelper::assertBenar($idPengguna > 0, 'ID pengguna hasil create() harus lebih dari 0.');
+
+            // 2. Read (index & edit): Ambil kembali pengguna melalui method OOP
+            $semuaPengguna = $penggunaModel->index();
+            TestHelper::assertBenar(count($semuaPengguna) >= 1, 'Method index() harus mengembalikan minimal 1 pengguna.');
+
+            $dataBaca = $penggunaModel->edit($idPengguna);
+            TestHelper::assertBenar($dataBaca !== null, 'Method edit() harus menemukan pengguna yang baru dibuat.');
             TestHelper::assertSama('Andika Uji', $dataBaca['nama'] ?? null);
             TestHelper::assertSama($emailAwal, $dataBaca['email'] ?? null);
 
-            // 3. Update: Perbarui nama dan email pengguna
-            $stmtUpdate = $db->prepare('UPDATE pengguna SET nama = ?, email = ? WHERE id_pengguna = ?');
-            $namaUbah = 'Andika Diperbarui';
-            $stmtUpdate->bind_param('ssi', $namaUbah, $emailUbah, $idPengguna);
-            $stmtUpdate->execute();
-            $stmtUpdate->close();
+            // 3. Update: Perbarui nama dan email pengguna melalui method update()
+            $penggunaModel->isiData('Andika Diperbarui', $emailUbah);
+            TestHelper::assertBenar($penggunaModel->update($idPengguna), 'Method update() harus mengembalikan true.');
 
-            $stmtVerify = $db->prepare('SELECT nama, email FROM pengguna WHERE id_pengguna = ? LIMIT 1');
-            $stmtVerify->bind_param('i', $idPengguna);
-            $stmtVerify->execute();
-            $dataSetelahUbah = $stmtVerify->get_result()->fetch_assoc();
-            $stmtVerify->close();
+            $dataSetelahUbah = $penggunaModel->edit($idPengguna);
             TestHelper::assertSama('Andika Diperbarui', $dataSetelahUbah['nama'] ?? null);
             TestHelper::assertSama($emailUbah, $dataSetelahUbah['email'] ?? null);
+            TestHelper::assertSalah($penggunaModel->update(0), 'Method update(0) harus mengembalikan false.');
 
-            // 4. Delete: Hapus pengguna dan pastikan affected_rows bernilai 1
-            $stmtDelete = $db->prepare('DELETE FROM pengguna WHERE id_pengguna = ?');
-            $stmtDelete->bind_param('i', $idPengguna);
-            $stmtDelete->execute();
-            $jumlahTerhapus = $stmtDelete->affected_rows;
-            $stmtDelete->close();
-            TestHelper::assertSama(1, $jumlahTerhapus, 'Proses hapus pengguna harus menghapus tepat 1 baris.');
+            // 4. Delete: Hapus pengguna melalui method delete()
+            TestHelper::assertBenar($penggunaModel->delete($idPengguna), 'Method delete() harus menghapus tepat 1 baris.');
+            TestHelper::assertSalah($penggunaModel->delete($idPengguna), 'Penghapusan ulang ID yang sudah terhapus harus false.');
+            TestHelper::assertSama(null, $penggunaModel->edit($idPengguna), 'Pengguna yang dihapus tidak boleh ditemukan lagi.');
         } finally {
             // Kembalikan kondisi database seperti semula
             $db->rollback();
